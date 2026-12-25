@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153e3b">
+<meta name="description" content="منصة مذاكرة شاملة لمنهج التاريخ الوطني — الصف الثاني الثانوي (البكالوريا المصرية) 2026–2027، الجزء الأول: شرح مفصّل، أسئلة امتحانات، مصطلحات، اختبارات، وخط زمني.">
+<title>منصة المذاكرة — التاريخ الوطني · البكالوريا المصرية · الجزء الأول</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-nav="home" aria-label="منصة المذاكرة">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span><b>منصة المذاكرة</b><small>التاريخ الوطني · الصف الثاني الثانوي · الجزء الأول</small></span>
+  </a>
+  <nav class="topnav" id="topnav" aria-label="أقسام المنصة">
+    <button type="button" data-nav="home" class="nav-btn active">الرئيسية</button>
+    <button type="button" data-nav="lessons" class="nav-btn">الدروس</button>
+    <button type="button" data-nav="timeline" class="nav-btn">الخط الزمني</button>
+    <button type="button" data-nav="bank" class="nav-btn">بنك الأسئلة</button>
+    <button type="button" data-nav="glossary" class="nav-btn">المصطلحات</button>
+    <button type="button" data-nav="quiz" class="nav-btn">الاختبارات</button>
+  </nav>
+  <div class="top-progress" id="topProgress" title="نسبة إنجازك في المنهج">
+    <span>تقدّمك</span><b id="topProgressValue">0%</b>
+  </div>
+</header>
+
+<main id="app">
+  <!-- الرئيسية -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> منهج البكالوريا المصرية ٢٠٢٦–٢٠٢٧ · الجزء الأول</p>
+        <h1>افهم التاريخ،<br><em>ولا تحفظه فقط.</em></h1>
+        <p class="hero-text">منصة مذاكرة كاملة لمنهج <b>التاريخ الوطني</b> للصف الثاني الثانوي: شرح مفصّل لكل درس في الكتاب الرسمي (١٢٧ صفحة)، مع الإجابات النموذجية على أسئلة «علل، ما النتائج، قارن، بم تفسر» كما ترد في الكتب الخارجية مثل «الامتحان»، ومصطلحات، وخط زمني، واختبارات ذاتية.</p>
+        <div class="hero-actions">
+          <button class="btn primary" type="button" data-nav="lessons">ابدأ المذاكرة</button>
+          <button class="btn ghost" type="button" data-nav="bank">بنك الأسئلة</button>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+    <div class="home-section">
+      <div class="section-head">
+        <h2>وحدات المنهج</h2>
+        <p>ثلاث وحدات و١٢ درسًا مطابقة لترتيب كتاب الوزارة.</p>
+      </div>
+      <div id="homeUnits" class="unit-grid"></div>
+    </div>
+    <div class="home-section">
+      <div class="section-head">
+        <h2>خطة المذاكرة المقترحة</h2>
+        <p>خطوات عملية تُنفَّذ داخل المنصة نفسها.</p>
+      </div>
+      <ol class="plan-list">
+        <li><b>١. اقرأ الدرس كاملًا.</b> ابدأ بـ«الفكرة الرئيسة» و«أهداف الدرس»، ثم اقرأ الشرح المفصّل قسمًا قسمًا.</li>
+        <li><b>٢. احفظ المصطلحات.</b> انتقل لقسم «المصطلحات» وأتقن تعريف كل مفهوم؛ الأسئلة تأتي بصيغة «ما المقصود بـ…؟».</li>
+        <li><b>٣. ثبّت التواريخ.</b> راجع «الخط الزمني» لكل درس وركّز على سنة الحدث وسنة قبله وبعده.</li>
+        <li><b>٤. تدرّب على الأسئلة.</b> غطِّ الإجابة ثم أجب بصوت مسموع، ثم قارن بإجابة «الامتحان» النموذجية.</li>
+        <li><b>٥. اختبر نفسك.</b> أدِّ اختبار الدرس الذاتي، ولا تنتقل لدروس جديدة قبل الوصول إلى ٨٠٪ على الأقل.</li>
+        <li><b>٦. راجع دوريًا.</b> بعد كل وحدة، راجع «بنك الأسئلة» مفلترًا على الوحدة.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- الدروس -->
+  <section id="view-lessons" class="view" hidden>
+    <div class="view-head">
+      <p class="eyebrow"><span class="live-dot"></span> ١٢ درسًا · ٣ وحدات</p>
+      <h1>دروس المنهج</h1>
+      <p class="view-sub">اختر درسًا ليُفتح لك الشرح المفصّل والأسئلة والاختبار.</p>
+    </div>
+    <div id="lessonsList"></div>
+  </section>
+
+  <!-- شاشة الدرس -->
+  <section id="view-lesson" class="view" hidden>
+    <div id="lessonLayout" class="lesson-layout">
+      <aside class="lesson-side" id="lessonSide"></aside>
+      <article class="lesson-main" id="lessonMain"></article>
+    </div>
+  </section>
+
+  <!-- الخط الزمني -->
+  <section id="view-timeline" class="view" hidden>
+    <div class="view-head">
+      <p class="eyebrow"><span class="live-dot"></span> تواريخ المنهج مرتبة</p>
+      <h1>الخط الزمني</h1>
+      <p class="view-sub">كل حدث مؤرَّخ في الكتاب، مع ربطه بالدرس ورقم الصفحة.</p>
+    </div>
+    <div class="filter-line" id="timelineFilters"></div>
+    <div id="timelineList" class="timeline-list"></div>
+  </section>
+
+  <!-- بنك الأسئلة -->
+  <section id="view-bank" class="view" hidden>
+    <div class="view-head">
+      <p class="eyebrow"><span class="live-dot"></span> أسئلة بنمط «الامتحان»</p>
+      <h1>بنك الأسئلة</h1>
+      <p class="view-sub">أسئلة «علل — ما النتائج — قارن — بم تفسر — صحح — وضّح» مع الإجابات النموذجية. حاول قبل أن تكشف الإجابة.</p>
+    </div>
+    <div class="toolbar-line">
+      <input id="bankSearch" class="input" type="search" placeholder="ابحث في الأسئلة…">
+      <select id="bankUnit" class="input select"></select>
+      <select id="bankType" class="input select"></select>
+    </div>
+    <div id="bankList" class="bank-list"></div>
+  </section>
+
+  <!-- المصطلحات -->
+  <section id="view-glossary" class="view" hidden>
+    <div class="view-head">
+      <p class="eyebrow"><span class="live-dot"></span> مفاهيم كل الدروس</p>
+      <h1>المصطلحات والمفاهيم</h1>
+      <p class="view-sub">تعريف كل مصطلح كما ورد في الكتاب. علّم المصطلح «أتقنته» لمتابعة تقدمك.</p>
+    </div>
+    <div class="toolbar-line">
+      <input id="glossarySearch" class="input" type="search" placeholder="ابحث عن مصطلح…">
+      <select id="glossaryUnit" class="input select"></select>
+    </div>
+    <div id="glossaryList" class="glossary-list"></div>
+  </section>
+
+  <!-- الاختبارات -->
+  <section id="view-quiz" class="view" hidden>
+    <div class="view-head">
+      <p class="eyebrow"><span class="live-dot"></span> اختبر نفسك</p>
+      <h1>الاختبارات الذاتية</h1>
+      <p class="view-sub">اختبار قصير لكل درس (اختيار من متعدد). تُحفظ أفضل نتيجة تلقائيًا.</p>
+    </div>
+    <div id="quizHub" class="quiz-grid"></div>
+    <div id="quizRunner" class="quiz-runner" hidden></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><b>المصدر الرسمي:</b> كتاب التاريخ الوطني (التاريخ المصري) — البكالوريا المصرية، الصف الثاني الثانوي، الجزء الأول، وزارة التربية والتعليم، ٢٠٢٦–٢٠٢٧ (١٢٧ صفحة). أرقام الصفحات المعروضة هي أرقام صفحات الكتاب المطبوعة، والشرح والأسئلة مصوغة للتعلم والمراجعة.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="data.js?v=2"></script>
+<script src="lessons/u1l1.js?v=2"></script>
+<script src="lessons/u1l2.js?v=2"></script>
+<script src="lessons/u1l3.js?v=2"></script>
+<script src="lessons/u1l4.js?v=2"></script>
+<script src="lessons/u2l1.js?v=2"></script>
+<script src="lessons/u2l2.js?v=2"></script>
+<script src="lessons/u2l3.js?v=2"></script>
+<script src="lessons/u2l4.js?v=2"></script>
+<script src="lessons/u3l1.js?v=2"></script>
+<script src="lessons/u3l2.js?v=2"></script>
+<script src="lessons/u3l3.js?v=2"></script>
+<script src="lessons/u3l4.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
