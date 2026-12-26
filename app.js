@@ -59,23 +59,59 @@
   }
 
   // ===== التنقل =====
-  function showView(name) {
+  // كل شاشة تُسجَّل في تاريخ المتصفح، حتى يعمل زر الرجوع وإيماءة الرجوع على الهاتف.
+  const stateKey = s => [s.view, s.lessonId || '', s.quizId || ''].join(':');
+  const currentHistoryState = () => (history.state && typeof history.state === 'object') ? history.state : { view: 'home', scroll: 0 };
+  const saveScroll = () => {
+    const cur = currentHistoryState();
+    try { history.replaceState({ ...cur, scroll: Math.round(window.scrollY) }, ''); } catch (e) {}
+  };
+  function showView(name, state) {
+    const next = { view: name, lessonId: (state && state.lessonId) || null, quizId: (state && state.quizId) || null, scroll: 0 };
+    const cur = currentHistoryState();
+    history.replaceState({ ...cur, scroll: Math.round(window.scrollY) }, '');
+    if (stateKey(cur) === stateKey(next)) history.replaceState(next, '');
+    else history.pushState(next, '');
+    applyView(next);
+  }
+  function applyView(state, fromHistory) {
+    const name = state.view;
     $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + name; });
-    $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name || (name === 'lesson' && b.dataset.nav === 'lessons')));
     if (name === 'home') renderHome();
     if (name === 'lessons') renderLessons();
     if (name === 'timeline') renderTimeline();
     if (name === 'bank') renderBank();
     if (name === 'glossary') renderGlossary();
-    if (name === 'quiz') { $('#quizRunner').hidden = true; renderQuizHub(); }
+    if (name === 'lesson') {
+      const l = lessonById(state.lessonId);
+      if (l) renderLesson(l); else { renderLessons(); showView('lessons'); return; }
+    }
+    if (name === 'quiz') {
+      renderQuizHub();
+      const runner = $('#quizRunner');
+      const l = state.quizId ? lessonById(state.quizId) : null;
+      if (l) {
+        runner.hidden = false;
+        renderQuiz(runner, l, false);
+        $$('#quizHub .quiz-card').forEach(c => c.classList.toggle('active', c.dataset.quizOpen === l.id));
+      } else {
+        runner.hidden = true;
+      }
+    }
+    const y = typeof state.scroll === 'number' && state.scroll > 0 ? state.scroll : 0;
+    if (fromHistory && y > 0) requestAnimationFrame(() => window.scrollTo(0, y));
+    else window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
   function openLesson(id) {
     const l = lessonById(id);
     if (!l) return;
-    showView('lesson');
-    renderLesson(l);
+    showView('lesson', { lessonId: l.id });
   }
+  window.addEventListener('popstate', e => {
+    const st = (e.state && typeof e.state === 'object') ? e.state : { view: 'home', scroll: 0 };
+    applyView(st, true);
+  });
   $$('[data-nav]').forEach(el => el.addEventListener('click', e => {
     e.preventDefault();
     const target = el.dataset.nav;
@@ -322,11 +358,10 @@
     }).join('');
     $$('#quizHub [data-quiz-open]').forEach(b => b.addEventListener('click', () => {
       const l = lessonById(b.dataset.quizOpen);
+      showView('quiz', { quizId: l.id });
       const runner = $('#quizRunner');
-      runner.hidden = false;
-      renderQuiz(runner, l, false);
-      $$('#quizHub .quiz-card').forEach(c => c.classList.toggle('active', c === b));
-      runner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (runner.scrollIntoView) runner.scrollIntoView({ block: 'start' });
+      saveScroll();
     }));
   }
 
